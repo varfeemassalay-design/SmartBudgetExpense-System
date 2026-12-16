@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Smart Budget financial overview.">
+    <title>Smart Budget — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <nav class="sidebar" role="navigation" aria-label="Main navigation">
+        <h2>Smart Budget</h2>
+        <a class="active" href="dashboard.html" aria-current="page">Dashboard</a>
+        <a href="budgets.html">Budgets</a>
+        <a href="transactions.html">Transactions</a>
+        <a href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+        <button type="button" class="sidebar-action" data-signout aria-label="Log out">Logout</button>
+    </nav>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Financial Dashboard</h1>
+                <p id="welcomeText">Loading your account…</p>
+            </div>
+            <button type="button" class="signout-button" data-signout>Sign out</button>
+        </header>
+        <p id="pageError" class="page-error" role="alert" hidden></p>
+
+        <section class="summary-cards" aria-label="Financial summary">
+            <article class="card">
+                <h3>Total Income</h3>
+                <p id="incomeValue">$0</p>
+            </article>
+            <article class="card">
+                <h3>Total Expenses</h3>
+                <p id="expenseValue">$0</p>
+            </article>
+            <article class="card balance-card">
+                <h3>Balance</h3>
+                <p id="balanceValue">$0</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2>Your financial snapshot</h2>
+                    <span>A quick view of your recorded activity.</span>
+                </div>
+            </div>
+            <div id="reportSummary" class="report-summary" aria-live="polite"></div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2>Manage your finances</h2>
+                    <span>Open a section to manage your financial records.</span>
+                </div>
+            </div>
+            <div class="quick-links">
+                <a class="quick-link-card" href="budgets.html">
+                    <strong>Manage budgets</strong>
+                    <span>Set spending limits and track what remains.</span>
+                </a>
+                <a class="quick-link-card" href="transactions.html">
+                    <strong>Manage transactions</strong>
+                    <span>Record, review, and edit income or expenses.</span>
+                </a>
+                <a class="quick-link-card" href="reports.html">
+                    <strong>View reports</strong>
+                    <span>Filter your financial activity and export it.</span>
+                </a>
+                <a class="quick-link-card" href="settings.html">
+                    <strong>Update settings</strong>
+                    <span>Choose your currency, theme, and profile name.</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

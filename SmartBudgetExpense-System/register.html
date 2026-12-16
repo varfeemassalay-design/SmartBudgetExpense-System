@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Budget Expense System — Create your free account.">
+    <title>Smart Budget — Create Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <!-- Brand -->
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">SB</span>
+                <span class="brand-name">Smart Budget</span>
+            </div>
+
+            <h1>Create account</h1>
+            <p>Register to start tracking your budget and expenses.</p>
+
+            <div class="form-group">
+                <label for="fullName">Full name</label>
+                <input id="fullName" type="text" placeholder="John Doe" required autocomplete="name">
+            </div>
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input id="email" type="email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-field">
+                    <input id="password" type="password" placeholder="Create a strong password" required autocomplete="new-password" aria-describedby="authError">
+                    <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false">
+                        <span aria-hidden="true">Show</span>
+                    </button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm password</label>
+                <div class="password-field">
+                    <input id="confirmPassword" type="password" placeholder="Repeat your password" required autocomplete="new-password" aria-describedby="authError">
+                    <button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password" aria-pressed="false">
+                        <span aria-hidden="true">Show</span>
+                    </button>
+                </div>
+            </div>
+
+            <button id="registerBtn" type="button">Create Account</button>
+
+            <p class="helper">Already have an account? <a href="index.html">Sign in</a></p>
+        </div>
+    </div>
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>

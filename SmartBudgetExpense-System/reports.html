@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review and export your Smart Budget financial reports.">
+    <title>Smart Budget — Reports</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <nav class="sidebar" role="navigation" aria-label="Main navigation">
+        <h2>Smart Budget</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="budgets.html">Budgets</a>
+        <a href="transactions.html">Transactions</a>
+        <a class="active" href="reports.html" aria-current="page">Reports</a>
+        <a href="settings.html">Settings</a>
+        <button type="button" class="sidebar-action" data-signout aria-label="Log out">Logout</button>
+    </nav>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Reports</h1>
+                <p id="welcomeText">Loading your account…</p>
+            </div>
+            <button type="button" class="signout-button" data-signout>Sign out</button>
+        </header>
+        <p id="pageError" class="page-error" role="alert" hidden></p>
+
+        <section class="section report-page-section">
+            <div class="section-header">
+                <div>
+                    <h2>Financial activity</h2>
+                    <span>Filter your transactions, then export or print a report.</span>
+                </div>
+            </div>
+            <div class="report-panel">
+                <p class="report-text">Choose a date range to update your income, expenses, balance, and savings summary.</p>
+                <header class="print-report-header">
+                    <h1>Smart Budget — Financial Report</h1>
+                    <p id="reportPeriodLabel">All transactions</p>
+                    <p id="reportGeneratedAt"></p>
+                </header>
+                <div class="section-grid report-filters">
+                    <div class="form-group">
+                        <label for="reportStartDate">From</label>
+                        <input id="reportStartDate" type="date">
+                    </div>
+                    <div class="form-group">
+                        <label for="reportEndDate">To</label>
+                        <input id="reportEndDate" type="date">
+                    </div>
+                </div>
+                <div class="report-actions">
+                    <button id="applyReportFilterBtn" type="button">Apply filter</button>
+                    <button id="clearReportFilterBtn" class="secondary-button" type="button">Clear filter</button>
+                    <button id="exportReportBtn" type="button">Export CSV</button>
+                    <button id="printReportBtn" class="secondary-button" type="button">Print / Save PDF</button>
+                </div>
+                <section class="report-chart-section" aria-labelledby="financialChartTitle">
+                    <h3 id="financialChartTitle">Income and spending progress</h3>
+                    <div class="financial-chart-wrap">
+                        <canvas id="financialProgressChart" aria-label="Monthly income and expense comparison"></canvas>
+                    </div>
+                </section>
+                <div id="reportSummary" class="report-summary" aria-live="polite"></div>
+                <section class="report-detail-section">
+                    <h3>Transaction details</h3>
+                    <div class="report-table-wrap">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col" class="numeric-cell">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTransactionRows">
+                                <tr><td colspan="5" class="placeholder">Loading report…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

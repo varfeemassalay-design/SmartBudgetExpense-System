@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Login — Smart Budget Expense System restricted area.">
+    <title>Admin Login — Smart Budget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <!-- Brand -->
+            <div class="brand">
+                <span class="brand-name">Smart Budget</span>
+            </div>
+
+            <h1>Admin Access</h1>
+            <p class="role-badge">Restricted Area</p>
+            <p>Sign in with your administrator credentials to continue.</p>
+
+            <div id="errorBanner"></div>
+
+            <div class="form-group">
+                <label for="adminEmail">Admin Email</label>
+                <input id="adminEmail" type="email" placeholder="admin@example.com" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">Password</label>
+                <input id="adminPassword" type="password" placeholder="Enter your password" required autocomplete="current-password">
+            </div>
+            <div id="confirmPasswordGroup" class="form-group" hidden>
+                <label for="adminConfirmPassword">Confirm password</label>
+                <input id="adminConfirmPassword" type="password" placeholder="Enter the password again" autocomplete="new-password">
+            </div>
+            <p id="setupMessage" class="helper" hidden>No administrator account exists yet. Complete the form above to create the first admin account.</p>
+
+            <button id="adminLoginBtn" type="button">Sign In as Admin</button>
+            <button id="createAdminBtn" type="button" hidden>Create First Admin Account</button>
+
+            <p class="helper"><a href="../index.html">Back to user login</a></p>
+        </div>
+    </div>
+    <script type="module" src="../js/admin-login.js"></script>
+</body>
+</html>

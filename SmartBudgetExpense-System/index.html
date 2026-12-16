@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Budget Expense System — Sign in to track your expenses, budgets and financial reports.">
+    <title>Smart Budget — Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">SB</span>
+                <span class="brand-name">Smart Budget</span>
+            </div>
+
+            <h1>Welcome back</h1>
+            <p class="auth-subtitle">Sign in to track your expenses, budgets and reports.</p>
+
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input id="email" type="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="authError">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-field">
+                    <input id="password" type="password" placeholder="Enter your password" required autocomplete="current-password" aria-describedby="authError">
+                    <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false">
+                        <span aria-hidden="true">Show</span>
+                    </button>
+                </div>
+            </div>
+
+            <button id="loginBtn" type="button"><span>Sign in</span></button>
+
+            <div class="auth-links">
+                <p class="helper">Don't have an account? <a href="register.html">Create one</a></p>
+                <p class="helper admin-helper">Administrator? <a href="admin/index.html">Open admin panel</a></p>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>smartbudgetexpense-system

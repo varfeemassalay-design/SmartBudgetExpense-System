@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="System activity history for Smart Budget administrators.">
+    <title>System History — Smart Budget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <script type="module">
+        import { requireAdmin, adminSignOut } from '../js/admin-auth.js';
+        requireAdmin();
+        document.getElementById('signOutBtn')?.addEventListener('click', (event) => {
+            event.preventDefault();
+            adminSignOut();
+        });
+    </script>
+
+    <nav class="sidebar" role="navigation" aria-label="Admin navigation">
+        <h2>Admin Panel</h2>
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="reports.html">Reports</a>
+        <a class="active" href="history.html" aria-current="page">History</a>
+        <a href="users.html">Users</a>
+        <a href="#" id="signOutBtn">Sign Out</a>
+    </nav>
+
+    <main class="main">
+        <div class="topbar">
+            <div>
+                <h1>System History</h1>
+                <p>Recorded changes and existing accounts, budgets, and transactions.</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>Activity log</h2>
+            <p id="historyError" class="placeholder" role="alert" hidden></p>
+            <div id="historyList" class="admin-list" aria-live="polite">
+                <p class="placeholder">Loading system history…</p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

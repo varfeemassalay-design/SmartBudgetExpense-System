@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your Smart Budget account and preferences.">
+    <title>Smart Budget — Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <nav class="sidebar" role="navigation" aria-label="Main navigation">
+        <h2>Smart Budget</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="budgets.html">Budgets</a>
+        <a href="transactions.html">Transactions</a>
+        <a href="reports.html">Reports</a>
+        <a class="active" href="settings.html" aria-current="page">Settings</a>
+        <button type="button" class="sidebar-action" data-signout aria-label="Log out">Logout</button>
+    </nav>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Settings</h1>
+                <p id="welcomeText">Loading your account…</p>
+            </div>
+            <button type="button" class="signout-button" data-signout>Sign out</button>
+        </header>
+        <p id="pageError" class="page-error" role="alert" hidden></p>
+
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2>Preferences and account</h2>
+                    <span>Manage your display preferences and account profile.</span>
+                </div>
+            </div>
+            <div class="section-grid settings-grid">
+                <div class="panel settings-panel">
+                    <div class="settings-panel-heading">
+                        <div>
+                            <h3>Preferences</h3>
+                            <p class="settings-description">Choose how amounts and the dashboard are displayed.</p>
+                        </div>
+                    </div>
+                    <div class="settings-control-grid">
+                        <div class="form-group">
+                            <label for="currencySetting">Currency</label>
+                            <select id="currencySetting">
+                                <option value="USD">USD — US Dollar</option>
+                                <option value="EUR">EUR — Euro</option>
+                                <option value="GBP">GBP — British Pound</option>
+                                <option value="LRD">LRD — Liberian Dollar</option>
+                            </select>
+                            <small class="settings-help">Used for totals, budgets, and transactions.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="appearanceSetting">Appearance</label>
+                            <select id="appearanceSetting">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="system">Match device setting</option>
+                            </select>
+                            <small class="settings-help">Choose a theme for your dashboard.</small>
+                        </div>
+                    </div>
+                    <label class="toggle-row settings-toggle" for="compactSetting">
+                        <span>
+                            <strong>Compact lists</strong>
+                            <small>Reduce row spacing to fit more items on screen.</small>
+                        </span>
+                        <input id="compactSetting" type="checkbox">
+                    </label>
+                    <div class="settings-footer">
+                        <p id="preferencesStatus" class="settings-status" role="status" aria-live="polite"></p>
+                        <button id="saveSettingsBtn" type="button">Save preferences</button>
+                    </div>
+                </div>
+                <div class="panel settings-panel">
+                    <div class="settings-panel-heading">
+                        <div>
+                            <h3>Account profile</h3>
+                            <p class="settings-description">Update the name shown on your dashboard.</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="accountEmailSetting">Email address</label>
+                        <input id="accountEmailSetting" type="email" readonly aria-describedby="accountEmailHelp">
+                        <small id="accountEmailHelp" class="settings-help">Your sign-in email cannot be changed here.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="displayNameSetting">Display name</label>
+                        <input id="displayNameSetting" type="text" maxlength="60" placeholder="Your name" autocomplete="name">
+                    </div>
+                    <div class="settings-footer">
+                        <p id="profileStatus" class="settings-status" role="status" aria-live="polite"></p>
+                        <button id="saveProfileBtn" type="button">Save profile</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

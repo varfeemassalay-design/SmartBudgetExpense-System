@@ -1,0 +1,169 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function activityTargetPath() {
+      let event = request.resource.data;
+      let targetCollection = event.entityType == 'transaction' ? 'transactions'
+        : event.entityType == 'budget' ? 'budgets'
+        : event.entityType == 'admin' ? 'admins'
+        : 'users';
+      return /databases/$(database)/documents/$(targetCollection)/$(event.entityId);
+    }
+
+    function activityTitleMatches(record, event) {
+      return (event.entityType == 'user' && record.fullName == event.title)
+        || (event.entityType == 'admin' && record.email == event.title)
+        || (event.entityType in ['budget', 'transaction'] && record.title == event.title);
+    }
+
+    function activityRecordOwnedBy(record, event) {
+      return event.entityType in ['user', 'admin']
+        ? event.entityId == request.auth.uid
+        : record.userId == request.auth.uid;
+    }
+
+    function validActivityChange() {
+      let event = request.resource.data;
+      let target = activityTargetPath();
+      return event.action == 'created'
+        ? !exists(target)
+          && existsAfter(target)
+          && activityRecordOwnedBy(getAfter(target).data, event)
+          && activityTitleMatches(getAfter(target).data, event)
+        : event.action == 'updated'
+          ? exists(target)
+            && existsAfter(target)
+            && activityRecordOwnedBy(get(target).data, event)
+            && activityRecordOwnedBy(getAfter(target).data, event)
+            && get(target).data != getAfter(target).data
+            && activityTitleMatches(getAfter(target).data, event)
+          : event.action == 'deleted'
+            && exists(target)
+            && !existsAfter(target)
+            && activityRecordOwnedBy(get(target).data, event)
+            && activityTitleMatches(get(target).data, event);
+    }
+
+    // USER ACCOUNTS
+    match /users/{userId} {
+      allow read: if signedIn()
+        && (request.auth.uid == userId || isAdmin());
+
+      allow create: if signedIn()
+        && request.auth.uid == userId;
+
+      allow update, delete: if signedIn()
+        && (request.auth.uid == userId || isAdmin());
+    }
+
+    // BUDGETS
+    match /budgets/{budgetId} {
+      allow read: if signedIn()
+        && (isAdmin() || resource.data.userId == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0;
+
+      allow update: if isAdmin()
+        || (signedIn()
+          && resource.data.userId == request.auth.uid
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.amount is number
+          && request.resource.data.amount > 0);
+
+      allow delete: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // TRANSACTIONS
+    match /transactions/{transactionId} {
+      allow read: if signedIn()
+        && (isAdmin() || resource.data.userId == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.category is string
+        && request.resource.data.category.size() > 0
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.type in ['income', 'expense'];
+
+      allow update: if isAdmin()
+        || (signedIn()
+          && resource.data.userId == request.auth.uid
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.category is string
+          && request.resource.data.category.size() > 0
+          && request.resource.data.amount is number
+          && request.resource.data.amount > 0
+          && request.resource.data.type in ['income', 'expense']);
+
+      allow delete: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // Append-only activity history. Users can create and read only their own records.
+    match /activity/{activityId} {
+      allow read: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['userId', 'action', 'entityType', 'entityId', 'title', 'createdAt'])
+        && request.resource.data.action in ['created', 'updated', 'deleted']
+        && request.resource.data.entityType in ['user', 'admin', 'budget', 'transaction']
+        && request.resource.data.entityId is string
+        && request.resource.data.title is string
+        && request.resource.data.createdAt is timestamp
+        && validActivityChange();
+
+      allow update, delete: if false;
+    }
+
+    // ADMINISTRATORS
+    match /admins/{adminId} {
+      allow read: if signedIn()
+        && (request.auth.uid == adminId || isAdmin());
+
+      allow create: if signedIn()
+        && request.auth.uid == adminId
+        && !exists(/databases/$(database)/documents/app_config/bootstrap);
+
+      allow update, delete: if isAdmin();
+    }
+
+    // APPLICATION CONFIGURATION
+    match /app_config/{configId} {
+      allow read: if true;
+
+      allow create: if isAdmin()
+        || (signedIn()
+          && configId == 'bootstrap'
+          && !exists(/databases/$(database)/documents/app_config/bootstrap)
+          && request.resource.data.adminCreated == true);
+
+      allow update, delete: if isAdmin();
+    }
+  }
+}
